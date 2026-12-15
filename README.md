@@ -10,6 +10,10 @@ Tool-agnostic where it can be; examples use Claude Code because that is what I r
 
 ---
 
+## Agent Field Guides
+
+**[01 / Did It Ship?](field-guides/01-did-it-ship/README.md)** Three submissions said "published." None of the three books appeared in the library. Read the field report, give the exercise to your agent, and compare a real download with the approved file. The [pocket PDF and offline kit](https://github.com/Traviseric/best-practices/releases/tag/field-guide-01-v1.0) run independently of the plugin.
+
 ## Install (pick one)
 
 **1. As a Claude Code plugin** (skills and hooks, one command, updates with `/plugin update`):
