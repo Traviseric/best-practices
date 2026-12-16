@@ -12,7 +12,7 @@ Tool-agnostic where it can be; examples use Claude Code because that is what I r
 
 ## Agent Field Guides
 
-**[01 / Did It Ship?](field-guides/01-did-it-ship/README.md)** Three submissions said "published." None of the three books appeared in the library. Read the field report, give the exercise to your agent, and compare a real download with the approved file. The [pocket PDF and offline kit](https://github.com/Traviseric/best-practices/releases/tag/field-guide-01-v1.0) run independently of the plugin.
+**[Before You Hit Send](field-guides/README.md)** is a free collection of five short books for you and your agent. Start with [Did It Ship?](field-guides/01-did-it-ship/README.md) or [try a case](https://www.traviseric.com/field-guides?utm_source=github). Each book has a pocket PDF, a skill and an offline test. Give your agent [one file to choose the right check](field-guides/SKILL.md). No plugin required.
 
 ## Install (pick one)
 
