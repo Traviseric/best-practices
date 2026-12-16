@@ -13,9 +13,8 @@
       * A symlink stays current: a `git pull` in this repo updates every skill.
       * A copy is a snapshot. It goes stale silently.
     Symlinks need Developer Mode or an elevated shell on Windows. When they fail, this script
-    copies, and it ALWAYS re-copies existing copies, because there is no cheap way to know a
-    copy is current and an agent running months-old instructions costs far more than a
-    re-copy of a few text files. Existing symlinks are left alone; they cannot be stale.
+    copies. Existing files and links are preserved. Move conflicting installations
+    outside the skills directory before installing a fresh version.
 
 .PARAMETER Check
     Report drift (a copy whose content differs from the source) and exit 1 if any; change nothing.
@@ -40,11 +39,14 @@ $targets    = @((Join-Path $HOME '.claude\skills'))
 if (Test-Path (Join-Path $HOME '.codex')) { $targets += (Join-Path $HOME '.codex\skills') }
 
 function Get-TreeHash([string]$path) {
-    $files = Get-ChildItem -Path $path -Recurse -File | Sort-Object FullName
+    $files = Get-ChildItem -LiteralPath $path -Recurse -File -Force | Sort-Object FullName
     $sb = New-Object System.Text.StringBuilder
     foreach ($f in $files) {
         $rel = $f.FullName.Substring($path.Length)
-        $h = (Get-FileHash -Path $f.FullName -Algorithm SHA256).Hash
+        $sha = [Security.Cryptography.SHA256]::Create()
+        $fileStream = $f.OpenRead()
+        try { $h = [BitConverter]::ToString($sha.ComputeHash($fileStream)) }
+        finally { $fileStream.Dispose(); $sha.Dispose() }
         [void]$sb.Append("$rel=$h;")
     }
     return $sb.ToString()
@@ -55,22 +57,26 @@ if (-not $skills) { Write-Host 'No skills found under skills/.'; exit 1 }
 
 $drift = 0; $linked = 0; $copied = 0; $kept = 0
 foreach ($target in $targets) {
-    if (-not (Test-Path $target)) { New-Item -ItemType Directory -Path $target -Force | Out-Null }
+    if (-not $Check -and -not (Test-Path -LiteralPath $target)) { New-Item -ItemType Directory -Path $target -Force | Out-Null }
     foreach ($s in $skills) {
         $dest = Join-Path $target $s.Name
-        $item = Get-Item -Path $dest -ErrorAction SilentlyContinue
+        $item = Get-Item -LiteralPath $dest -Force -ErrorAction SilentlyContinue
         $isLink = $item -and ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)
 
-        if ($Check) {
-            if (-not $item) { Write-Host "MISSING  $dest"; $drift++; continue }
-            if ($isLink)    { Write-Host "link     $dest"; continue }
-            if ((Get-TreeHash $s.FullName) -ne (Get-TreeHash $dest)) { Write-Host "STALE    $dest"; $drift++ }
-            else { Write-Host "current  $dest" }
+        if ($item) {
+            $matchesSource = $false
+            if ($isLink -and $item.Target) {
+                $link = [string]($item.Target | Select-Object -First 1)
+                if (-not [IO.Path]::IsPathRooted($link)) { $link = Join-Path $target $link }
+                $matchesSource = [IO.Path]::GetFullPath($link).TrimEnd([IO.Path]::DirectorySeparatorChar) -eq $s.FullName
+            } elseif (-not $isLink -and $item.PSIsContainer) {
+                $matchesSource = (Get-TreeHash $s.FullName) -ceq (Get-TreeHash $dest)
+            }
+            if ($matchesSource) { Write-Host "current  $dest"; $kept++ }
+            else { Write-Host "CONFLICT $dest (preserved)"; $drift++ }
             continue
         }
-
-        if ($isLink) { $kept++; continue }
-        if ($item) { Remove-Item -Path $dest -Recurse -Force }
+        if ($Check) { Write-Host "MISSING  $dest"; $drift++; continue }
 
         if (-not $Copy) {
             try {
@@ -83,12 +89,13 @@ foreach ($target in $targets) {
     }
 }
 
-if ($Check) {
-    if ($drift -gt 0) { Write-Host "`nDRIFT: $drift skill(s) missing or stale. Re-run install.ps1."; exit 1 }
-    Write-Host "`nCLEAN: every installed skill is a link or matches the source."; exit 0
+if ($drift -gt 0) {
+    Write-Host "DRIFT: $drift missing or different. Move conflicts outside the skills directory before running install.ps1 again."
+    exit 1
 }
+if ($Check) { Write-Host "CLEAN: installed skills match the source."; exit 0 }
 
-Write-Host "`nInstalled $($skills.Count) skill(s) into $($targets.Count) location(s): $linked linked, $copied copied, $kept existing links kept."
+Write-Host "`nInstalled $($skills.Count) skill(s) into $($targets.Count) location(s): $linked linked, $copied copied, $kept unchanged."
 if ($copied -gt 0) {
     Write-Host 'Copies go stale: re-run this script after `git pull`, or enable Developer Mode so links work.'
 } else {

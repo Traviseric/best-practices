@@ -57,7 +57,7 @@ Sources by file: skills/* mirror same-named private skills; docs/SEVEN_CHEAP_LIE
 - Bump `version` in both `.claude-plugin/*.json` on any change users should receive.
 
 ## Current Focus
-September 2026: eight skills, three hooks, seven philosophy entries, two scar-first principle docs, the seven cheap lies, room and ground, the insights loop. The kit's own gates were then run against the kit; both receipts are in `docs/receipts/` and the defects they found are fixed.
+December 2026. Nine skills, three hooks and the first Agent Field Guide. Run `python tests/installer.py bash` or `python tests/installer.py pwsh` to test fresh installs, drift and conflicts in a disposable home.
 
 ## Going Deeper
 The deeper material is at https://traviseric.com/claude-code.

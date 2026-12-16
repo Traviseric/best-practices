@@ -16,6 +16,8 @@ Tool-agnostic where it can be; examples use Claude Code because that is what I r
 
 ## Install (pick one)
 
+Want to try a single check first? Open [Definition of Done](skills/definition-of-done/SKILL.md) and ask your agent to read it against the last thing you shipped. Ask for the strongest evidence it can find and one missing check. No install needed.
+
 **1. As a Claude Code plugin** (skills and hooks, one command, updates with `/plugin update`):
 
 ```
@@ -28,9 +30,11 @@ Tool-agnostic where it can be; examples use Claude Code because that is what I r
 ```
 git clone https://github.com/Traviseric/best-practices
 cd best-practices
-./install.sh            # macOS / Linux / Git Bash
+bash install.sh         # macOS / Linux / Git Bash
 .\install.ps1           # Windows PowerShell
 ```
+
+Run `bash install.sh --check` or `.\install.ps1 -Check` to compare the installed skills with this checkout. The scripts preserve a different copy or a link to another kit. If you see CONFLICT, compare the two versions and move your existing folder outside the skills directory if you want to install this one. The scripts install skills only. The plugin also includes hooks.
 
 **3. Paste one file.** [docs/ROOM_AND_GROUND.md](docs/ROOM_AND_GROUND.md) is written to be pasted into any `CLAUDE.md` or system prompt. It works alone.
 
