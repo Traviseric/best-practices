@@ -31,6 +31,7 @@ A public, field-tested playbook and Claude Code plugin for AI coding agents: ski
 | Engineering principles | docs/ENGINEERING_PRINCIPLES.md | TDD, fresh context, moat |
 | Patterns | docs/PATTERNS.md | Ralph loop, file-based state, handoffs |
 | Web design | docs/WEB_DESIGN_PRINCIPLES.md | building sites with agents |
+| Agent Field Guides (01-05) | field-guides/ (README.md, SKILL.md, 01-did-it-ship through 05-did-anyone-use-it) | field guides, Before You Hit Send, Did It Ship, offline checkers, $19 collection |
 | Templates | templates/*.template | CLAUDE.md, AGENTS.md, .claudeignore, settings.json |
 
 ## Conventions
@@ -57,7 +58,7 @@ Sources by file: skills/* mirror same-named private skills; docs/SEVEN_CHEAP_LIE
 - Bump `version` in both `.claude-plugin/*.json` on any change users should receive.
 
 ## Current Focus
-September 2026: eight skills, three hooks, seven philosophy entries, two scar-first principle docs, the seven cheap lies, room and ground, the insights loop. The kit's own gates were then run against the kit; both receipts are in `docs/receipts/` and the defects they found are fixed.
+December 2026 (v2.6.0): eight skills, three hooks, seven philosophy entries, five Agent Field Guides (`field-guides/01-did-it-ship` through `05-did-anyone-use-it`) with a shared entry point and offline checkers (*Before You Hit Send*, $19 collection), two scar-first principle docs, the seven cheap lies, room and ground, and the insights loop. The kit's own gates run against the kit; receipts live in `docs/receipts/`.
 
 ## Going Deeper
 The deeper material is at https://traviseric.com/claude-code.
