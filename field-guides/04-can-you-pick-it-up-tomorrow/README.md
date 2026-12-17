@@ -4,7 +4,7 @@ Agent Field Guides / 04 / Travis Eric / 16 December 2026 / First edition
 
 **Leave the next person a job they can actually resume**
 
-[Read the PDF](https://github.com/Traviseric/best-practices/releases/download/field-guide-04-v1.0/can-you-pick-it-up-tomorrow.pdf) | [Get the agent kit](https://github.com/Traviseric/best-practices/releases/download/field-guide-04-v1.0/can-you-pick-it-up-tomorrow.zip) | [Give the instructions to your agent](SKILL.md)
+[Get the book and agent kit, $19](https://www.traviseric.com/field-guides/buy?src=github) | [Try the case free](https://www.traviseric.com/field-guides/can-you-pick-it-up-tomorrow?utm_source=github) | [Give the instructions to your agent](SKILL.md)
 
 ## A green check and an empty desk
 

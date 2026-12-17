@@ -4,7 +4,7 @@ Agent Field Guides / 03 / Travis Eric / 16 December 2026 / First edition
 
 **Test your favorite draft in both orders**
 
-[Read the PDF](https://github.com/Traviseric/best-practices/releases/download/field-guide-03-v1.0/what-changed-your-mind.pdf) | [Get the agent kit](https://github.com/Traviseric/best-practices/releases/download/field-guide-03-v1.0/what-changed-your-mind.zip) | [Give the instructions to your agent](SKILL.md)
+[Get the book and agent kit, $19](https://www.traviseric.com/field-guides/buy?src=github) | [Try the case free](https://www.traviseric.com/field-guides/what-changed-your-mind?utm_source=github) | [Give the instructions to your agent](SKILL.md)
 
 ## The longer process lost
 

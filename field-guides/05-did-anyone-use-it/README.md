@@ -4,7 +4,7 @@ Agent Field Guides / 05 / Travis Eric / 16 December 2026 / First edition
 
 **Tell a download from a change in someone's work**
 
-[Read the PDF](https://github.com/Traviseric/best-practices/releases/download/field-guide-05-v1.0/did-anyone-use-it.pdf) | [Get the agent kit](https://github.com/Traviseric/best-practices/releases/download/field-guide-05-v1.0/did-anyone-use-it.zip) | [Give the instructions to your agent](SKILL.md)
+[Get the book and agent kit, $19](https://www.traviseric.com/field-guides/buy?src=github) | [Try the case free](https://www.traviseric.com/field-guides/did-anyone-use-it?utm_source=github) | [Give the instructions to your agent](SKILL.md)
 
 ## The counter stayed at eight
 

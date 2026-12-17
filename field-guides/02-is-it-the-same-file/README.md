@@ -4,7 +4,7 @@ Agent Field Guides / 02 / Travis Eric / 16 December 2026 / First edition
 
 **Catch a stale export before you pass it on**
 
-[Read the PDF](https://github.com/Traviseric/best-practices/releases/download/field-guide-02-v1.0/is-it-the-same-file.pdf) | [Get the agent kit](https://github.com/Traviseric/best-practices/releases/download/field-guide-02-v1.0/is-it-the-same-file.zip) | [Give the instructions to your agent](SKILL.md)
+[Get the book and agent kit, $19](https://www.traviseric.com/field-guides/buy?src=github) | [Try the case free](https://www.traviseric.com/field-guides/is-it-the-same-file?utm_source=github) | [Give the instructions to your agent](SKILL.md)
 
 ## The 174-page surprise
 
