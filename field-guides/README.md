@@ -20,7 +20,9 @@ Give it a recently finished task and [the collection instructions](SKILL.md). As
 
 ## Get the collection
 
-The [volume download](https://github.com/Traviseric/best-practices/releases/tag/field-guides-vol-1-v1.0) includes the five PDFs and their working folders. The repository contains the text, instructions and code. Extract the archive before running commands. From any numbered folder, run this with Python 3.10 or later.
+Try [Guide 01 and its download](https://www.traviseric.com/field-guides/did-it-ship?utm_source=github) free. The text, instructions and Python checkers for all five guides are here in the repository. The [$19 collection](https://www.traviseric.com/field-guides?utm_source=github&utm_medium=readme&utm_campaign=before-you-hit-send#buy) adds a 48-page book with a fillable handoff sheet, five pocket PDFs and a ready-to-use offline folder.
+
+Open a numbered folder in this repository or extract the purchased ZIP and open one there. Run the following with Python 3.10 or later.
 
 ```text
 python check.py --self-test
