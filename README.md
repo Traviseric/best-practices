@@ -16,7 +16,36 @@ Two exports look alike. [Can you spot the first word that changed?](https://www.
 
 [Before You Hit Send](field-guides/README.md) gives you five short reads, agent skills and offline Python checks for free. [Guide 01](https://www.traviseric.com/field-guides/did-it-ship?utm_source=github&utm_medium=readme&utm_campaign=did-it-ship) includes a free pocket PDF. The [$19 collection](https://www.traviseric.com/field-guides?utm_source=github&utm_medium=readme&utm_campaign=before-you-hit-send#buy) adds the 48-page book, all five pocket PDFs and an offline worksheet.
 
+**Try it on a real edit.** Both video proofs show the same working link. Did the editor make the change you asked for? [Make the call](https://www.traviseric.com/field-guides/last-edit.html), then give your agent the [two text samples](https://www.traviseric.com/field-guides/check-the-edit.zip).
+
+> Compare approved.txt and earlier.txt from the ZIP. Which instruction changed first, where did it change and what should the editor fix?
+
 **Get the five checks.** [Download the free ZIP](https://www.traviseric.com/field-guides/agent-checks.zip) and extract it. Give your agent the whole `before-you-hit-send` folder and ask it to start with `SKILL.md`. The [file details](https://www.traviseric.com/field-guides/agent-checks.json) include the SHA-256, source revision and a six-word demo. [Project setup for Codex, GitHub Copilot and Claude Code](https://www.traviseric.com/field-guides?utm_source=github&utm_medium=readme&utm_campaign=before-you-hit-send#agent).
+
+<details>
+<summary>Install in a Codex project with the skills CLI</summary>
+
+In your project, preview the available skill, then copy it into the project.
+
+```sh
+npx skills@1.12.1 add traviseric.com --list
+npx skills@1.12.1 add traviseric.com -a codex --skill before-you-hit-send --copy
+```
+
+Start a fresh Codex session in the same project and look for `before-you-hit-send` in `/skills`. Give it a draft and the exported text. Ask whether the last edit survived and where it checked.
+
+For an offline test with Python 3.10 or later, run this from your project root.
+
+```sh
+python .agents/skills/before-you-hit-send/02-is-it-the-same-file/check.py --demo
+```
+
+The line break preserves the words. The edit changes word five. Open the originals to check the layout.
+
+</details>
+
+<details>
+<summary>Install and check the five guides from source</summary>
 
 **Install from source.** With Python 3.10 or later, choose an existing skills directory or use the example below.
 
@@ -38,6 +67,8 @@ python agent-skills/before-you-hit-send/02-is-it-the-same-file/check.py approved
 ```
 
 If the words differ, look for `first_change.word`. It counts from one. Exit code 1 means the tool found a difference. Open the originals to see what changed and check the layout.
+
+</details>
 
 ## Install (pick one)
 
