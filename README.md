@@ -16,7 +16,9 @@ Two exports look alike. [Can you spot the first word that changed?](https://www.
 
 [Before You Hit Send](field-guides/README.md) gives you five short reads, agent skills and offline Python checks for free. [Guide 01](https://www.traviseric.com/field-guides/did-it-ship?utm_source=github&utm_medium=readme&utm_campaign=did-it-ship) includes a free pocket PDF. The [$19 collection](https://www.traviseric.com/field-guides?utm_source=github&utm_medium=readme&utm_campaign=before-you-hit-send#buy) adds the 48-page book, all five pocket PDFs and an offline worksheet.
 
-To take just the guides, use Python 3.10 or later. Choose an existing skills directory or use the example below.
+**Get the five checks.** [Download the free ZIP](https://www.traviseric.com/field-guides/agent-checks.zip) and extract it. Give your agent the whole `before-you-hit-send` folder and ask it to start with `SKILL.md`. The [file details](https://www.traviseric.com/field-guides/agent-checks.json) include the SHA-256, source revision and a six-word demo. [Project setup for Codex, GitHub Copilot and Claude Code](https://www.traviseric.com/field-guides?utm_source=github&utm_medium=readme&utm_campaign=before-you-hit-send#agent).
+
+**Install from source.** With Python 3.10 or later, choose an existing skills directory or use the example below.
 
 ```sh
 git clone https://github.com/Traviseric/best-practices.git
