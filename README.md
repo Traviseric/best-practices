@@ -12,7 +12,30 @@ Tool-agnostic where it can be; examples use Claude Code because that is what I r
 
 ## Agent Field Guides
 
-**[Before You Hit Send](field-guides/README.md)** is a free collection of five short books for you and your agent. Start with [Did It Ship?](field-guides/01-did-it-ship/README.md) or [try a case](https://www.traviseric.com/field-guides?utm_source=github). Each book has a pocket PDF, a skill and an offline test. Give your agent [one file to choose the right check](field-guides/SKILL.md). No plugin required.
+Two exports look alike. [Can you spot the first word that changed?](https://www.traviseric.com/field-guides/is-it-the-same-file?utm_source=github&utm_medium=readme&utm_campaign=is-it-the-same-file)
+
+[Before You Hit Send](field-guides/README.md) gives you five short reads, agent skills and offline Python checks for free. [Guide 01](https://www.traviseric.com/field-guides/did-it-ship?utm_source=github&utm_medium=readme&utm_campaign=did-it-ship) includes a free pocket PDF. The [$19 collection](https://www.traviseric.com/field-guides?utm_source=github&utm_medium=readme&utm_campaign=before-you-hit-send#buy) adds the 48-page book, all five pocket PDFs and an offline worksheet.
+
+To take just the guides, use Python 3.10 or later. Choose an existing skills directory or use the example below.
+
+```sh
+git clone https://github.com/Traviseric/best-practices.git
+cd best-practices
+python field-guides/install.py --to ../agent-skills
+python field-guides/install.py --to ../agent-skills --check
+```
+
+The installer creates one folder, `before-you-hit-send`, and runs the checks there. A changed copy stays intact. Choose a fresh destination to keep both. Give your agent the printed [SKILL.md](field-guides/SKILL.md) path and a finished job.
+
+> Pick one check for this handoff. Show me the evidence, the first thing you couldn't verify and what I should do next.
+
+Try it on two UTF-8 text exports. From the folder containing `agent-skills`, run this with your own two filenames.
+
+```sh
+python agent-skills/before-you-hit-send/02-is-it-the-same-file/check.py approved.txt received.txt
+```
+
+If the words differ, look for `first_change.word`. It counts from one. Exit code 1 means the tool found a difference. Open the originals to see what changed and check the layout.
 
 ## Install (pick one)
 
