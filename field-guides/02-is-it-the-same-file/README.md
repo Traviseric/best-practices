@@ -48,6 +48,36 @@ Find the replacement in the file you received. Now search for the retired wordin
 
 Find the line before and after the one you care about. A warning reproduced faithfully on the far side of a page turn can arrive a step too late.
 
+## Open page 23
+
+I went back to the 174-page book and the 148-page proof. A sentence I had revised was on page 23 in both. I searched for a five-word phrase around the edit. The older book still had the earlier wording. The shorter proof had the revision.
+
+Then I checked two 24-page proofs of *Before You Hit Send*. On page 5 one asked, "Would you risk the shorter run?" The version I wanted asked, "Would you trust the shorter file?"
+
+Save the two phrases as `edit.json` beside the [current checker](check.py).
+
+```json
+{
+  "approved": "Would you trust the shorter file?",
+  "previous": "Would you risk the shorter run?"
+}
+```
+
+Replace those two lines with an edit from your book. Use the names of the copies you received.
+
+```sh
+python check.py --edit edit.json book.docx book.epub
+```
+
+For PDF, install the reader once, then check the file you downloaded.
+
+```sh
+python -m pip install pymupdf
+python check.py --edit edit.json proof.pdf
+```
+
+Read the results in the order you gave the files. `approved` and `previous` list matching pages, paragraphs or EPUB reading positions, starting at one. Open those places. If both versions turn up, find out where the old wording survived. [Limits and instructions for your agent](SKILL.md).
+
 ## What a match buys you
 
 A file fingerprint is a compact way to compare bytes. Keep one from the exact file you approved. Compare it with the file another person actually received.
@@ -119,6 +149,6 @@ Here is the instruction I wish I had given before opening that longer export.
 
 ---
 
-Provenance: An anonymized comparison of older and rebuilt book exports, reviewed in December 2026. The six-word exercise, signature placement and rehearsal cases are illustrative.
+Provenance: An anonymized comparison of older and rebuilt book exports and two desk proofs, reviewed in December 2026. The six-word exercise, signature placement and rehearsal cases are illustrative.
 
 Next: [The agent instructions](SKILL.md) and [the offline checker](check.py).

@@ -68,6 +68,8 @@ python agent-skills/before-you-hit-send/02-is-it-the-same-file/check.py approved
 
 If the words differ, look for `first_change.word`. It counts from one. Exit code 1 means the tool found a difference. Open the originals to see what changed and check the layout.
 
+**Checking a PDF, Word file or EPUB?** [Find the edit on page 23](field-guides/02-is-it-the-same-file/README.md#open-page-23). The source version can locate an approved phrase and the wording it replaced across several files in one run.
+
 </details>
 
 ## Install (pick one)

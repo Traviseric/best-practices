@@ -30,6 +30,8 @@ python check.py --self-test
 
 The self-test checks the tool. Use the commands in the guide to try it on your own work. In guides 02 to 05, `python check.py --demo` also runs the worked example. For guide 01, use `python check.py --edition guide-01 --submitted` to rehearse an unresolved delivery.
 
+**Two proofs, both on page 23.** [Find your last edit](02-is-it-the-same-file/README.md#open-page-23) in the Word document, EPUB or PDF a reader received. Use the current repository copy of Guide 02 for this command. Older downloads still support the two-text comparison.
+
 Record one decision that changed, the evidence behind it and what happened next. Keep private material local. The checkers run offline.
 
 ---
