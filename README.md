@@ -158,7 +158,7 @@ Hooks install per repo: see [docs/HOOKS.md](docs/HOOKS.md).
 
 ### Run the batch now or save the quota?
 
-Five reviews can fit the short Codex window while only three fit the week. [Check both limits before you queue the batch](https://www.trend-os.io/playbooks/codex-quota-reset?utm_source=github&utm_medium=readme&utm_campaign=ai-radar&utm_content=calculator). The calculator runs in your browser.
+Five reviews can fit the short Codex window while only three fit the week. [Check both limits in your browser](https://www.trend-os.io/playbooks/codex-quota-reset?utm_source=github&utm_medium=readme&utm_campaign=ai-radar&utm_content=calculator) or [try the MIT Python queue planner](https://www.trend-os.io/compute-yield?utm_source=github&utm_medium=readme&utm_campaign=ai-radar&utm_content=cli). The planner shows what can run locally. It executes jobs only with `--run`.
 
 [![TrendOS forecast for early Codex, Gemini and Claude quota refills. Open the live board.](https://hcl6ceqa8mumk7f3.public.blob.vercel-storage.com/trendos-quota-forecast.png)](https://www.trend-os.io/ai-radar?utm_source=github&utm_medium=readme&utm_campaign=ai-radar&utm_content=chart)
 
