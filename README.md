@@ -154,7 +154,7 @@ Hooks install per repo: see [docs/HOOKS.md](docs/HOOKS.md).
 1. **Add a `CLAUDE.md` with a lookup table.** [Template](templates/CLAUDE.md.template). Keeps the agent oriented and keeps the file short.
 2. **Drop in the hooks.** [settings.json template](templates/settings.json.template) wires the build gate, the secrets guard, and the conflict-marker guard. Broken and dangerous commits stop cold.
 3. **Add a `.claudeignore`.** [Template](templates/.claudeignore.template). Stops the agent choking on PDFs and `node_modules/`.
-4. **Check the smaller budget before queuing work.** In Codex, run `/status`. If one review uses 8 points of the short limit and 4 of the weekly limit, 40 short points and 12 weekly points above reserve cover three reviews. The fourth would eat into tomorrow's reserve. [Try the free quota calculator with your numbers](https://www.trend-os.io/playbooks/codex-quota-reset?utm_source=github&utm_medium=readme&utm_campaign=ai-radar&utm_content=best-practices).
+4. **Check both limits before queuing work.** In Codex, run `/status`. Suppose a review uses 8 points of the short limit and 4 of the weekly limit. With 40 short points and 12 weekly points above reserve, five reviews fit the short window but only three fit the week. What if the quota refills early? [See four dated TrendOS forecasts and how to check them (one-page PDF)](https://hcl6ceqa8mumk7f3.public.blob.vercel-storage.com/TrendOS-first-calls-2026-12-30.pdf?utm_source=github&utm_medium=readme&utm_campaign=ai-radar&utm_content=best-practices).
 
 ---
 
