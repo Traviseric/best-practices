@@ -158,7 +158,9 @@ Hooks install per repo: see [docs/HOOKS.md](docs/HOOKS.md).
 
 ### Run the batch now or save the quota?
 
-[![TrendOS forecast for early Codex, Gemini and Claude quota refills. Open the JSON for the latest reading.](https://hcl6ceqa8mumk7f3.public.blob.vercel-storage.com/trendos-quota-forecast.png)](https://hcl6ceqa8mumk7f3.public.blob.vercel-storage.com/ai-radar-board-v1.json)
+[![TrendOS forecast for early Codex, Gemini and Claude quota refills. Open the live board.](https://hcl6ceqa8mumk7f3.public.blob.vercel-storage.com/trendos-quota-forecast.png)](https://www.trend-os.io/ai-radar?utm_source=github&utm_medium=readme&utm_campaign=ai-radar&utm_content=chart)
+
+[Check today's reset odds and model release dates](https://www.trend-os.io/ai-radar?utm_source=github&utm_medium=readme&utm_campaign=ai-radar&utm_content=guide) · [Check the original forecasts and outcomes](https://www.trend-os.io/predictions/providers?utm_source=github&utm_medium=readme&utm_campaign=ai-radar&utm_content=proof)
 
 The chart estimates an early refill on monitored accounts. Check the date on the image. GitHub can cache it. For a fresh reading, run this without a key or login.
 
