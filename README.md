@@ -81,7 +81,13 @@ If the words differ, look for `first_change.word`. It counts from one. Exit code
 /plugin install best-practices@traviseric
 ```
 
-**2. Clone and link** (works for any agent that reads `~/.claude/skills` or `~/.codex/skills`):
+**2. With the cross-agent `skills` CLI** (Claude Code, Codex, Cursor, Windsurf, Antigravity):
+
+```
+npx skills add Traviseric/best-practices
+```
+
+**3. Clone and link** (works for any agent that reads `~/.claude/skills` or `~/.codex/skills`):
 
 ```
 git clone https://github.com/Traviseric/best-practices
@@ -90,7 +96,7 @@ cd best-practices
 .\install.ps1           # Windows PowerShell
 ```
 
-**3. Paste one file.** [docs/ROOM_AND_GROUND.md](docs/ROOM_AND_GROUND.md) is written to be pasted into any `CLAUDE.md` or system prompt. It works alone.
+**4. Paste one file.** [docs/ROOM_AND_GROUND.md](docs/ROOM_AND_GROUND.md) is written to be pasted into any `CLAUDE.md` or system prompt. It works alone.
 
 Then tell your agent: *"Install the best-practices skills and do a first run on this repo."* That is the two-minute sweep in `skills/first-run`, and it is the fastest way to see whether any of this is worth your time.
 
