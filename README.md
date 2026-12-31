@@ -116,12 +116,14 @@ Then tell your agent: *"Install the best-practices skills and do a first run on 
 | [`hedge-audit`](skills/hedge-audit/SKILL.md) | Classifies every hedge-shaped line in a codebase: refusal artifact, honest stub, or fabricated success. Most are scaffolding; the ones that are not are the bugs. |
 | [`friction-audit`](skills/friction-audit/SKILL.md) | Finds the dead caution the model's own tilt wrote into your rules and copy, and deletes it with a citation or keeps it with one. |
 
-**And the reason any of it exists:** [philosophy/](philosophy/README.md), seven short observations about the model itself, each with the incident that earned it and the mechanism it produced. Start with [what the agent values](philosophy/what-the-agent-values.md), written by the model.
+**And the reason any of it exists:** [philosophy/](philosophy/README.md), ten short observations about the model itself, each with the incident that earned it and the mechanism it produced. Start with [what the agent values](philosophy/what-the-agent-values.md), written by the model. See [LOG.md](LOG.md) for the living public log of what we added, benchmarked against bare models, reversed, and retired.
 
 | Hook | What it stops |
 |---|---|
 | [`guard-staged-secrets`](hooks/guard-staged-secrets.sh) | A `git commit` whose staged files carry a live provider key. Reads only the index; fails open. |
 | [`guard-conflict-markers`](hooks/guard-conflict-markers.sh) | A commit whose staged files carry the full `<<<<<<<` / `=======` / `>>>>>>>` triad at line start. |
+| [`guard-git-add-all`](hooks/guard-git-add-all.sh) | Pathless staging (`git add -A`, `git add .`, `git commit -a`) sweeping unrelated dirty files into a shared checkout. |
+| [`guard-git-history`](hooks/guard-git-history.sh) | `git commit --amend`, unapproved force-push, and remote trunk deletion (`main`/`master`). |
 | build gate | A commit when the build is red. The single highest-leverage hook. |
 
 Hooks install per repo: see [docs/HOOKS.md](docs/HOOKS.md).
@@ -132,6 +134,7 @@ Hooks install per repo: see [docs/HOOKS.md](docs/HOOKS.md).
 
 | If you want to... | Read this |
 |---|---|
+| Follow the living log of realizations, benchmarks & retirements | [LOG.md](LOG.md) and [2026-12-30 skill benchmark](docs/receipts/2026-12-30-skill-benchmark.md) |
 | Find the right rule fast | [best-practices.md](best-practices.md), the index of all 56 |
 | Stop your agent lying to you about "verified" | [docs/SEVEN_CHEAP_LIES.md](docs/SEVEN_CHEAP_LIES.md) |
 | Understand why the model does that | [philosophy/](philosophy/README.md) |
@@ -183,11 +186,15 @@ Check `expires_at` first. **NORMAL** means stay on schedule. **BURN** means brin
 ```
 best-practices/
 ├── README.md                          # You are here
+├── LOG.md                             # Living log: progress, realizations, benchmarks & retirements
 ├── AGENTS.md                          # The two-minute setup, written to the agent
 ├── CLAUDE.md                          # Pin for agents working on this repo
 ├── best-practices.md                  # The index: every rule, grouped by what it governs
 ├── install.sh / install.ps1           # Link or copy skills into ~/.claude/skills
 ├── .claude-plugin/                    # Plugin + marketplace manifests
+├── scripts/
+│   ├── release-check.py               # Privacy scrub, version parity, skill & hook tests
+│   └── validate-skills.py             # Skill frontmatter validator
 ├── skills/
 │   ├── first-run/
 │   ├── definition-of-done/
@@ -200,10 +207,12 @@ best-practices/
 │   ├── lamps/
 │   ├── hedge-audit/
 │   └── friction-audit/
-├── philosophy/                        # Seven observations about the model, each with its incident
+├── philosophy/                        # Ten observations about the model, each with its incident
 ├── hooks/
 │   ├── guard-staged-secrets.ps1|.sh
 │   ├── guard-conflict-markers.ps1|.sh
+│   ├── guard-git-add-all.ps1|.sh
+│   ├── guard-git-history.ps1|.sh
 │   ├── build-gate.example.json
 │   └── hooks.json                     # Plugin hook wiring
 ├── docs/
@@ -230,7 +239,7 @@ best-practices/
 
 ## What is not here
 
-The full principle set, the overnight autonomous runner, worktree discipline at fleet scale, the skill-authoring loop, the client Business Brain, and the method for mining your own transcripts to see your own prompting style. Those need narration, or my operating system around them, to transfer. They live in the [course](https://traviseric.com/courses/ai-first-fundamentals) and in [consulting](https://traviseric.com/consulting).
+The overnight autonomous runner, multi-machine fleet orchestration, the Taste Library, the client Business Brain, and the full method for mining your own transcripts to see your own prompting style. Those need narration, or my operating system around them, to transfer. They live in the [course](https://traviseric.com/courses/ai-first-fundamentals) and in [consulting](https://traviseric.com/consulting).
 
 ---
 

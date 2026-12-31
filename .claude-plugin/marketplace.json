@@ -9,8 +9,8 @@
     {
       "name": "best-practices",
       "source": ".",
-      "description": "Field-tested skills and guard hooks for AI coding agents: a two-minute first-run sweep, the definition-of-done ladder, clarity gate, common sense (blind-stranger screens/words/video checks with hash-bound receipts), last mile (multi-step handoff proof), verification gate, session closeout, room-and-ground writing, lamps, hedge audit, friction audit, and secret and conflict-marker commit guards.",
-      "version": "2.9.0"
+      "description": "Field-tested skills, git guard hooks, and a living benchmark log for AI coding agents: first-run sweep, definition-of-done ladder, clarity gate, common sense (blind-stranger checks with hash-bound receipts), last mile (multi-step handoff proof), verification gate, session closeout, room-and-ground writing, lamps, hedge audit, friction audit, and commit/history guards.",
+      "version": "2.10.0"
     }
   ]
 }

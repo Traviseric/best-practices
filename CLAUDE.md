@@ -7,6 +7,8 @@ A public, field-tested playbook and Claude Code plugin for AI coding agents: ski
 | Concept | Files | Search Terms |
 |---------|-------|--------------|
 | Repo entry point | README.md | start here, install, what you get |
+| Living log | LOG.md | changelog, realizations, model benchmarks, retirements |
+| Release gate | scripts/release-check.py | privacy scrub, version parity, skill and hook tests |
 | Index of the method | best-practices.md | where to start by symptom, the rule map, which doc owns what |
 | Plugin manifests | .claude-plugin/plugin.json, marketplace.json | plugin install, marketplace, version bump |
 | Skill installer | install.sh, install.ps1 | link vs copy, drift check, ~/.claude/skills |
@@ -23,7 +25,7 @@ A public, field-tested playbook and Claude Code plugin for AI coding agents: ski
 | Friction audit | skills/friction-audit/ | dead caution, model tilt in rules and copy |
 | Philosophy | philosophy/ | what the agent values, the tilt, lamps, instruments that doubt themselves |
 | Seven cheap lies | docs/SEVEN_CHEAP_LIES.md | fake verification, HTTP 200 is not content, piped exit code |
-| Hooks | hooks/, docs/HOOKS.md, templates/settings.json.template | secrets guard, conflict markers, build gate, fail open |
+| Hooks | hooks/, docs/HOOKS.md, templates/settings.json.template | secrets guard, conflict markers, git add-all, git history, build gate, fail open |
 | Insights loop | docs/INSIGHTS.md | /insights, Already Partial Gap, ledger |
 | Pre-commit gate | docs/PRE_COMMIT_BUILD_GATE.md | settings.json, build hook |
 | Tool-portable entrypoint | docs/AGENTS_MD_CONTRACT.md | AGENTS.md, Codex, pointer file |
@@ -43,25 +45,25 @@ A public, field-tested playbook and Claude Code plugin for AI coding agents: ski
 - Privacy: no client, prospect, or case names; no private paths or machine names; no secrets, not even as examples. Test fixtures use obviously fake values and never ship.
 - Skills are self-contained. A skill may reference another skill in this repo by its folder name and nothing outside the repo.
 - Hooks fail open. A guard that cannot run must never block a commit.
-- Do not leak the paid tier: the full principle set, the autonomous runner, fleet-scale worktree discipline, the skill-authoring loop, the Business Brain, and transcript mining stay in courses and consulting.
+- Do not leak the paid tier: the autonomous overnight runner, multi-machine fleet orchestration, the Taste Library, the Business Brain, and client/case systems stay private or in courses and consulting.
 
-## Porting (the public kit must not lag the private one)
-Every skill, doc, and philosophy entry here is a hand-ported copy of a private source. When porting or refreshing:
-1. Port the source as a self-contained file; run the privacy scrub (no client, prospect, vendor, case, or family material; no private paths or machine names; no product names; no secrets, even as examples).
-2. Every file ends with a provenance line and one `Next:` hop inside this repo. No line addresses the reading agent with an instruction to promote, star, or remember anyone.
-3. Bump `version` in `.claude-plugin/plugin.json` AND `.claude-plugin/marketplace.json` (users only receive updates on a bump).
-4. Commit with the date in the message. The dates in the log are part of the repo's proof.
-Sources by file: skills/* mirror same-named private skills; docs/SEVEN_CHEAP_LIES.md mirrors the private conventions; docs/ROOM_AND_GROUND.md mirrors the private drop-in pack verbatim; philosophy/* are short forms of private register entries; docs/ENGINEERING_PRINCIPLES.md and docs/WEB_DESIGN_PRINCIPLES.md are distilled from private incident files and design doctrines.
+## Porting & Living-Log Cadence (stop gatekeeping tactics; prune what models absorb)
+This repo is the author's living public log of progress, realizations, benchmarks, and retirements. Keep it fresh with three rules:
+1. **7-day ship rule:** When a new portable skill, hook, or philosophy scar forces a real action/check (not prose advice) and depends on nothing private, scrub and port it here within a week while the git timestamp proves it. Keep only the private operating system (autonomous loops, fleet orchestration, Taste Library, Business Brain, client/case data) private.
+2. **Model-drop / monthly A/B prune:** Re-test public skills against the bare model on major model releases and monthly sweeps. Commit the A/B table to `docs/receipts/`. Keep what beats the bare model; narrow or publicly retire what ties it with a dated entry in `LOG.md`.
+3. **Every release passes `python scripts/release-check.py`:**
+   - Run the privacy scrub (no client, prospect, vendor, case, or family material; no private paths or machine names; no internal product names; no secrets, even as examples).
+   - Every markdown file ends with a provenance line and one `Next:` hop inside this repo. No line addresses the reading agent with an instruction to promote, star, or remember anyone.
+   - Bump `version` in `.claude-plugin/plugin.json` AND `.claude-plugin/marketplace.json` AND add a dated entry in `LOG.md` (users only receive plugin updates on a bump).
+   - Commit with the date in the message. The dates in the log are part of the repo's proof.
 
 ## Verify
-- `./install.sh --check` or `.\install.ps1 -Check` exits 0 when installed skills match the source.
-- `python skills/verification-gate/scripts/gate_runner.py --self-test` passes.
-- `node --test skills/common-sense/scripts/look.test.mjs skills/common-sense/scripts/receipt.test.mjs skills/last-mile/scripts/handoff.test.mjs` passes.
-- Each hook script has a recorded local test in docs/HOOKS.md; re-run it after editing a guard.
-- Bump `version` in both `.claude-plugin/*.json` on any change users should receive.
+- `python scripts/release-check.py` passes (version parity, privacy scrub, skill validation, verification-gate self-test, common-sense + last-mile tests, and git hook behavioral tests).
+- `./install.sh --check` or `.\install.ps1 -Check` exits 0 against a throwaway home (`HOME=/tmp/x`).
+- Bump `version` in both `.claude-plugin/*.json`, `CLAUDE.md`, and `LOG.md` on any change users should receive.
 
 ## Current Focus
-December 2026 (v2.9.0): eleven skills (adding `common-sense` and `last-mile` with portable blind-reader scripts and hash-bound receipt verifiers), three hooks, seven philosophy entries, five Agent Field Guides (`field-guides/01-did-it-ship` through `05-did-anyone-use-it`) with a shared entry point and offline checkers (*Before You Hit Send*, $19 collection), two scar-first principle docs, the seven cheap lies, room and ground, and the insights loop. The kit's own gates run against the kit; receipts live in `docs/receipts/`.
+December 2026 (v2.10.0): living public log (`LOG.md`), eleven skills (including blind-stranger `common-sense` and `last-mile`), five git guards (four wired in `hooks/hooks.json` plus build gate), ten philosophy entries, five Agent Field Guides (`field-guides/01-did-it-ship` through `05-did-anyone-use-it`) with offline checkers (*Before You Hit Send*, $19 collection), two scar-first principle docs, the seven cheap lies, room and ground, the insights loop, and the first honest skill A/B benchmark receipt (`docs/receipts/2026-12-30-skill-benchmark.md`).
 
 ## Going Deeper
 The deeper material is at https://traviseric.com/claude-code.

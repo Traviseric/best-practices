@@ -12,7 +12,7 @@ Three of these were named first by people whose public work is credited at the e
 
 **The rule.** One context, one task, five to fifteen minutes of focused work. Each worker starts clean and ends by writing down what it did.
 
-**The incident.** The measurable version: output quality degrades well before the context window is full. In one portfolio's runs the inflection sat around 150,000 tokens on a 200K window, and the symptom was not an error but sloppiness, repetition, and re-solving something solved an hour earlier. A long-running session does not announce that it has gotten worse. It just gets worse, and everything after that point has to be re-reviewed.
+**The incident.** The measurable version: output quality degrades well before the context window is full. In one portfolio's mid-2026 runs on 200K-window models, the inflection sat around 150,000 tokens, and the symptom was not an error but sloppiness, repetition, and re-solving something solved an hour earlier. Larger windows push that ceiling out, but the shape has not changed: a long-running session does not announce that it has gotten worse. It just gets worse, and everything after that point has to be re-reviewed.
 
 **The mechanism.** Every unit of work is a new session that reads a task file and a prior handoff, does one thing, writes a handoff, and exits. No accumulated history, because the history is on disk instead.
 
@@ -47,13 +47,13 @@ def checkpoint(repo, paths, message):
     subprocess.run(["git", "push"], cwd=repo)
 ```
 
-## 4. You would have copied the repo to work in parallel
+## 4. You would have copied the repo (or spawned worktrees you never closed)
 
-**The rule.** Parallel workers get worktrees, not copies, and a finished worktree gets removed.
+**The rule.** Work on main in small verified commits by default; use a worktree only when a change cannot land in small steps or another session holds uncommitted edits in the same files -- never copy the repo, and remove any worktree the same session.
 
-**The incident.** Copies rot silently. In one audit, three multi-gigabyte copies of the same repository held **zero bytes that were not already in git**: weeks of apparent parallel work that was either already landed or already lost, taking disk and hiding ownership the whole time. The same audit found 280 worktrees, of which 192 were stale, and 218 entries at a workspace root that should have held about a dozen.
+**The incident.** Two lessons from the same portfolio, three months apart. First (September 2026): repo copies rotted silently -- three multi-gigabyte copies held zero bytes not already in git, and an audit found 280 worktrees, 192 of them stale. Second (October 2026): defaulting every task to a new worktree filled local disks and left half-landed branches everywhere. The policy flipped: work on main with explicit-path commits by default, and treat a worktree as the exception for genuine file collisions.
 
-**The mechanism.** Each lane is a worktree inside the repository it edits, created from the remote trunk, removed when the work lands. A janitor reports stale lanes and refuses to delete anything holding local-only commits or a dirty tree. A task is not finished when it commits; it is finished when the work is on the trunk and the lane is gone.
+**The mechanism.** Commit small verified slices on main with explicit paths (`git commit --only -- <paths>` when another session has staged work). Create a worktree only when two sessions collide on the same files, and delete it the moment the commit lands. A task is not finished when it commits; it is finished when the work is on trunk and no orphan lane remains.
 
 **Apply it.** Run `git worktree list` in your busiest repo. Anything older than a week is either unfinished work nobody is doing or a lane nobody closed.
 

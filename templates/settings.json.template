@@ -1,11 +1,13 @@
 {
   "_comment": [
     "Place this file at .claude/settings.json in your project root, and copy the hooks/",
-    "folder from this repo to .claude/hooks/. Three PreToolUse hooks fire on `git commit`:",
+    "folder from this repo to .claude/hooks/. Five PreToolUse hooks guard git commands:",
     "  1. build gate         - your stack's cheapest compile/collect check (replace <build-command>)",
     "  2. staged-secrets     - denies a commit whose STAGED files carry a live provider key",
     "  3. conflict-markers   - denies a commit whose STAGED files carry <<<<<<< ======= >>>>>>>",
-    "Both guards read only the index, fail OPEN on any error, and have an escape token.",
+    "  4. git-add-all        - denies pathless staging (git add -A / git add . / git commit -a)",
+    "  5. git-history        - denies git commit --amend, unapproved force-push, trunk deletion",
+    "All four guard scripts fail OPEN on any error and carry explicit escape tokens.",
     "See docs/HOOKS.md and docs/PRE_COMMIT_BUILD_GATE.md.",
     "",
     "POSIX (macOS, Linux, Git Bash on Windows): the .sh lines below work as written.",
@@ -52,6 +54,30 @@
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-conflict-markers.sh\"",
             "timeout": 30,
             "statusMessage": "Checking for merge-conflict markers"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git *)",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-git-add-all.sh\"",
+            "timeout": 10,
+            "statusMessage": "Checking for pathless git staging"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git *)",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-git-history.sh\"",
+            "timeout": 10,
+            "statusMessage": "Checking for destructive git history rewrites"
           }
         ]
       }

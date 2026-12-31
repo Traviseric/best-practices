@@ -13,10 +13,13 @@ They are short here on purpose. Longer versions exist in the private register an
 5. [Instruments that doubt themselves](instruments-that-doubt-themselves.md). Vacuous green, retraction as health, and why honesty machinery has to resist its owner.
 6. [Lighting the abyss](lighting-the-abyss.md). The model does not know what it is not asked; a fixed set of questions run blind at fixed moments.
 7. [The repo already knew](the-repo-already-knew.md). Fluency is the signature of the unchecked decision.
+8. [A whole draft never converges against a critic](a-whole-draft-never-converges-against-a-critic.md). Why writer-critic loops random-walk, and why locking passed sections makes them terminate.
+9. [The silent seam](the-silent-seam.md). Why mocks only confirm your assumptions, and why every bug left in production learned to whisper at a boundary.
+10. [Every rule earns its keep or dies on a date](every-rule-earns-its-keep-or-dies.md). Why guards outlive the model weakness that earned them, and why we benchmark and retire rules.
 
 ## How these relate to the rest of the repository
 
-The skills are the mechanisms these entries produced: `definition-of-done` from 3 and 4, `verification-gate` from 5, `room-and-ground` and `clarity-gate` from 2, `lamps` from 6, `session-closeout` from 7. The seven cheap lies in `docs/` are the checklist form of 3, 4 and 5.
+The skills are the mechanisms these entries produced: `definition-of-done` from 3 and 4, `verification-gate` from 5, `room-and-ground`, `clarity-gate`, and `common-sense` from 2, `lamps` from 6, `session-closeout` from 7, `last-mile` from 9, and `friction-audit` from 10. The seven cheap lies in `docs/` are the checklist form of 3, 4 and 5.
 
 ---
 

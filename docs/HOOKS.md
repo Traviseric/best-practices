@@ -1,14 +1,16 @@
-# Hooks: the three commit guards
+# Hooks: the five git guards
 
-Three `PreToolUse` hooks that fire when the agent runs `git commit`. Each one costs
-milliseconds, denies only an objectively broken state, and fails open. Together they
-close the three ways a "green" session most often lands something broken.
+Five `PreToolUse` hooks that fire on git commands (`git commit`, `git add`, `git push`). Each
+costs milliseconds, denies only an objectively broken or destructive state, and fails open.
+Together they close the five ways an automated session most often damages a shared repo.
 
-| Hook | Denies a commit when... | Escape hatch |
+| Hook | Denies when... | Escape hatch |
 |---|---|---|
-| Build gate | your stack's compile/collect command fails | none; fix the build |
-| `guard-staged-secrets` | a STAGED file carries a provider-prefixed live credential | token `ALLOW-SECRET-SCAN` in the file or the commit command |
+| Build gate | your stack's compile/collect command fails on `git commit` | none; fix the build |
+| `guard-staged-secrets` | a STAGED file carries a provider-prefixed live credential | token `ALLOW-SECRET-SCAN` in the file or commit command |
 | `guard-conflict-markers` | a STAGED file carries the full `<<<<<<<` / `=======` / `>>>>>>>` triad at line start | token `ALLOW-CONFLICT-MARKERS` in the file |
+| `guard-git-add-all` | `git add -A`, `git add .`, `git add -u` (pathless) or `git commit -a` sweeps unrelated dirty files into a shared checkout | token `ALLOW-ADD-ALL` in the command (or scope with `git add -A -- <dir>`) |
+| `guard-git-history` | `git commit --amend`, unapproved force-push (`-f`, `--force`, `--force-with-lease`, `+ref`), or remote deletion of `main`/`master` | token `ALLOW-FORCE-PUSH` for force-push; no escape for `--amend` or trunk delete |
 
 ## Install (two minutes)
 
@@ -95,7 +97,10 @@ The PowerShell twins were run the same way on 2026-09-15, against the same throw
 | Conflict-marker file staged | deny | **deny**, named the file |
 | Malformed payload on stdin | allow (fail open) | **allow** |
 | Fixture key containing a sequential alphabet run | allow (placeholder exemption) | **allow**, matching the bash guard exactly |
- The bash scripts do the whole scan in one `python3` process when python3 exists; without it they fall back to a shell loop that has stalled intermittently on Git Bash, so on Windows without python3 prefer the `.ps1` forms.
+
+On 2026-12-30, `guard-git-add-all` and `guard-git-history` (both `.ps1` and `.sh` twins) were added to `scripts/release-check.py`, which runs 15 behavioral assertions on every release check (blocking `git add -A`, `git add .`, `git commit -am`, `git commit --amend`, `git push --force`, `git push origin +main`, and trunk deletion, while allowing explicit-path adds, scoped `git add -A -- docs/`, quoted commit messages mentioning those flags, and explicit escape tokens `ALLOW-ADD-ALL` / `ALLOW-FORCE-PUSH`).
+
+The bash scripts do the whole scan in one `python3` process when python3 exists; without it they fall back to a shell loop that has stalled intermittently on Git Bash, so on Windows without python3 prefer the `.ps1` forms.
 
 Note on `install.sh --check`: it compares the copies in `~/.claude/skills` with this repo. If another system already installs skills with the same names there (the author's own machines do), the check reports drift that is not yours. Test against a throwaway home (`HOME=/tmp/x ./install.sh`) before reading a drift report as a bug.
 

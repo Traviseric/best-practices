@@ -10,7 +10,7 @@ Five rules, each stated as the thing an agent would have done wrong, each with t
 
 **The rule.** CLI beats MCP whenever a CLI exists. The agent already knows `gh`, `aws`, `git`, `kubectl`, `curl`. An MCP server teaches it the same thing again, and charges rent every session.
 
-**The incident.** A single cloud-function MCP server measured at **over 40,000 tokens** of tool definitions, because it exposed every function in the account as its own tool. With that server, a logs server, a code-host server, and a browser server all enabled, roughly **57,000 tokens (28% of a 200K window)** were gone before anyone asked a question. None of them did anything the corresponding CLI could not do.
+**The incident.** A single cloud-function MCP server measured at **over 40,000 tokens** of tool definitions, because it exposed every function in the account as its own tool. With that server, a logs server, a code-host server, and a browser server all enabled, roughly **57,000 tokens (28% of a 200K window)** were gone before anyone asked a question. None of them did anything the corresponding CLI could not do. Newer harnesses with deferred/lazy tool loading soften the upfront bill, but they do not eliminate tool-selection noise or schema drift when a CLI already exists.
 
 **The mechanism.** A written default: no MCP server without a specific justification naming what the CLI cannot do. The burden of proof sits on the server, not on the CLI.
 
