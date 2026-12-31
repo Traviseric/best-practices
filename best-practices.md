@@ -2,7 +2,7 @@
 
 This repository is one person's operating method for working with AI coding agents, taken from a private portfolio of production systems that agents build and operate. Every rule in it is stated as the thing an agent would have done wrong, and carries the failure that earned it and the mechanism that now stops it. Nothing here is advice; each rule was paid for.
 
-This file is the index. Fifty-six numbered rules live in seven documents, and nine skills run them. Below is what governs what, and where to go.
+This file is the index. Fifty-six numbered rules live in seven documents, and eleven skills run them. Below is what governs what, and where to go.
 
 ---
 
@@ -17,8 +17,8 @@ Engineering rules **9** (never amend, stash, or recover in place) and **10** (gl
 **Guards: putting the rule in a mechanism instead of prose.**
 Engineering rule **6** is the argument, and rules **5** (test a new gate in both directions), **7** (scope it to the staged index), **8** (an unverified claim about authority is denied like any other), and **11** (secrets, including the ones inside documents) are what it produced. `docs/HOOKS.md` installs the three commit guards in two minutes; `docs/PRE_COMMIT_BUILD_GATE.md` is the highest-leverage one on its own. `skills/hedge-audit` classifies what a model left behind; `skills/friction-audit` deletes the caution that outlived its hazard.
 
-**Writing that has to move a person.**
-`docs/ROOM_AND_GROUND.md` is the method and the only place it is defined: two documents, never one, the room written first. `skills/room-and-ground` is the procedure. `skills/clarity-gate` reads your page as a stranger with five seconds.
+**Writing and journeys that have to work for a stranger.**
+`docs/ROOM_AND_GROUND.md` is the method and the only place it is defined: two documents, never one, the room written first. `skills/room-and-ground` is the procedure. `skills/clarity-gate` reads your page as a stranger with five seconds. `skills/common-sense` captures real phone/desktop screens, scripts, or video frames, runs two truly blind sterile reader sessions, and emits hash-bound `common-sense-receipt/v1` proofs (including live DOM `--try` overlays before editing code). `skills/last-mile` tests multi-step promise-to-arrival chains (ad or email -> page -> tap -> arrival) and verifies `2/2 delivered` receipts.
 
 **Design, and what ships to a user.**
 `docs/WEB_DESIGN_PRINCIPLES.md`, thirteen rules from real client sites. Rule **1** is the one that matters most: a page the agent has not seen rendered does not exist yet.
@@ -45,6 +45,8 @@ Engineering rules **1** (intelligence in markdown, not code) and **13** (prose m
 |---|---|
 | My agent says it is done and it is not | [docs/SEVEN_CHEAP_LIES.md](docs/SEVEN_CHEAP_LIES.md), then [skills/definition-of-done](skills/definition-of-done/SKILL.md) |
 | My page says everything and lands nothing | [skills/clarity-gate](skills/clarity-gate/SKILL.md), then [docs/ROOM_AND_GROUND.md](docs/ROOM_AND_GROUND.md) |
+| A page, script, or video makes sense to me but loses strangers | [skills/common-sense](skills/common-sense/SKILL.md) |
+| Each screen looks fine alone, but the signup/email/funnel breaks across steps | [skills/last-mile](skills/last-mile/SKILL.md) |
 | My sessions lose their work overnight | [docs/PATTERNS.md](docs/PATTERNS.md) rules 2 and 5, then [skills/session-closeout](skills/session-closeout/SKILL.md) |
 | I am about to make a decision someone else will judge | [skills/lamps](skills/lamps/SKILL.md) |
 | Agents keep breaking the same rule I keep writing down | [docs/ENGINEERING_PRINCIPLES.md](docs/ENGINEERING_PRINCIPLES.md) rule 6, then [docs/HOOKS.md](docs/HOOKS.md) |

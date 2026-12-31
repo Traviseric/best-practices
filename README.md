@@ -107,6 +107,8 @@ Then tell your agent: *"Install the best-practices skills and do a first run on 
 | [`first-run`](skills/first-run/SKILL.md) | The two-minute sweep to run right after installing: which rung your last shipped work actually reached, which cheap lies your recent history contains, what the guards say about your index, and how your front door reads cold. |
 | [`definition-of-done`](skills/definition-of-done/SKILL.md) | Every "it's done" becomes a rung: BUILT, DEPLOYED, WORKS, or FED, with the proof named. A green local build proves only BUILT. |
 | [`clarity-gate`](skills/clarity-gate/SKILL.md) | Your page, README, or email is read by a simulated stranger for five seconds, then line-edited until it lands. Built for walls of text. |
+| [`common-sense`](skills/common-sense/SKILL.md) | Captures real phone/desktop screens, scripts, or video frames (plus live DOM `--try` patches), runs two truly blind sterile reader sessions with zero project context, and emits a hash-bound `common-sense-receipt/v1` JSON. |
+| [`last-mile`](skills/last-mile/SKILL.md) | Tests a real multi-step handoff (ad/email -> page -> form/tap -> destination/email) through two blind strangers and verifies a hash-bound `last-mile-receipt/v1` JSON (`2/2 delivered`). |
 | [`verification-gate`](skills/verification-gate/SKILL.md) | Every claim in a document traces to evidence before it ships. Three checks, a claim manifest, a report. |
 | [`session-closeout`](skills/session-closeout/SKILL.md) | Finish or stop honestly, commit only what you own by explicit path, write a handoff the next session can resume from. |
 | [`room-and-ground`](skills/room-and-ground/SKILL.md) | Anything that has to move a person is two documents: the paragraph they carry out, and the cold ground under it. Never merged. |
@@ -190,6 +192,8 @@ best-practices/
 │   ├── first-run/
 │   ├── definition-of-done/
 │   ├── clarity-gate/
+│   ├── common-sense/
+│   ├── last-mile/
 │   ├── verification-gate/
 │   ├── session-closeout/
 │   ├── room-and-ground/

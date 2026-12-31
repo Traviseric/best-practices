@@ -13,6 +13,8 @@ A public, field-tested playbook and Claude Code plugin for AI coding agents: ski
 | First run | skills/first-run/ | just installed, show me, shake this down, audit me, two-minute sweep |
 | Done ladder | skills/definition-of-done/ | BUILT DEPLOYED WORKS FED, rung verdicts, completion claim |
 | Clarity gate | skills/clarity-gate/ | first five seconds, wall of text, reader simulation |
+| Common sense | skills/common-sense/ | blind strangers, look.mjs, read.mjs, receipt.mjs, inside joke, try overlay |
+| Last mile | skills/last-mile/ | multi-step handoff, handoff.mjs, last-mile-receipt, promise to arrival |
 | Verification gate | skills/verification-gate/ | fact-check, claim manifest, three checks |
 | Session closeout | skills/session-closeout/ | handoff, wrap up, explicit-path commits |
 | Room and ground | skills/room-and-ground/, docs/ROOM_AND_GROUND.md | persuasive writing, two documents, hedges |
@@ -54,11 +56,12 @@ Sources by file: skills/* mirror same-named private skills; docs/SEVEN_CHEAP_LIE
 ## Verify
 - `./install.sh --check` or `.\install.ps1 -Check` exits 0 when installed skills match the source.
 - `python skills/verification-gate/scripts/gate_runner.py --self-test` passes.
+- `node --test skills/common-sense/scripts/look.test.mjs skills/common-sense/scripts/receipt.test.mjs skills/last-mile/scripts/handoff.test.mjs` passes.
 - Each hook script has a recorded local test in docs/HOOKS.md; re-run it after editing a guard.
 - Bump `version` in both `.claude-plugin/*.json` on any change users should receive.
 
 ## Current Focus
-December 2026 (v2.6.0): eight skills, three hooks, seven philosophy entries, five Agent Field Guides (`field-guides/01-did-it-ship` through `05-did-anyone-use-it`) with a shared entry point and offline checkers (*Before You Hit Send*, $19 collection), two scar-first principle docs, the seven cheap lies, room and ground, and the insights loop. The kit's own gates run against the kit; receipts live in `docs/receipts/`.
+December 2026 (v2.9.0): eleven skills (adding `common-sense` and `last-mile` with portable blind-reader scripts and hash-bound receipt verifiers), three hooks, seven philosophy entries, five Agent Field Guides (`field-guides/01-did-it-ship` through `05-did-anyone-use-it`) with a shared entry point and offline checkers (*Before You Hit Send*, $19 collection), two scar-first principle docs, the seven cheap lies, room and ground, and the insights loop. The kit's own gates run against the kit; receipts live in `docs/receipts/`.
 
 ## Going Deeper
 The deeper material is at https://traviseric.com/claude-code.
